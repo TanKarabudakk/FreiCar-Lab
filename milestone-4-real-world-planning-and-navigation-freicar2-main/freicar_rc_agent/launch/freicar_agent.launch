@@ -1,0 +1,26 @@
+<launch>
+
+	<arg name="agent_name" default="freicar_4" />
+	<arg name="requires_chaperone" default="false" />
+	<arg name="safety_radius" default="0.1" />
+	<arg name="safety_localization_time" default="0.5" />
+	<arg name="csv_data_path" default="/home/freicar/freicar/freicar_ws/src/milestone-4-real-world-planning-and-navigation-freicar2/freicar_rc_agent/csv_files" />
+    <arg name="path_topic" default="path_nav_msg" />
+
+
+	<node name="$(arg agent_name)_agent" pkg="freicar_rc_agent" type="freicar_rc_agent_node" output="screen">
+		<param name="global_frame"       value="world" />
+		<param name="agent_name"         value="$(arg agent_name)" />
+		<param name="agent_state_topic"  value="/$(arg agent_name)/agent_state" />
+		<param name="cmd_topic"          value="/freicar_agent_commands" />
+		<param name="track_service"      value="/freicar_chaperone_track_srv" />
+		<param name="requires_chaperone" value="$(arg requires_chaperone)" />
+		<param name="safety_radius"      value="$(arg safety_radius)" />
+		<param name="safety_localization_time" value="$(arg safety_localization_time)" />
+		<param name="csv_data_path" value="$(arg csv_data_path)" />
+		<param name="path_topic" value="$(arg path_topic)" />
+
+
+		<param name="use_sim_time" value="true" />
+	</node>
+</launch>

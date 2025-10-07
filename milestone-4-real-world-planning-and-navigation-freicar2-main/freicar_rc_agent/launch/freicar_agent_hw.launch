@@ -1,0 +1,19 @@
+<launch>
+
+	<arg name="agent_name" default="freicar_4" />
+
+	<!-- sensor/car related mappings -->
+    <remap from="brake_cmd" to="$(arg agent_name)/brake_cmd"/>
+    <remap from="control_cmd" to="$(arg agent_name)/control"/>
+    <remap from="control_mode" to="$(arg agent_name)/control_mode"/>
+    <remap from="control_report" to="$(arg agent_name)/control_report"/>
+    <remap from="battery_calibration" to="$(arg agent_name)/battery_calibration"/>
+    <remap from="power_report" to="$(arg agent_name)/power_report"/>
+
+    <node pkg="rosserial_python" type="serial_node.py" name="freicar_$(arg agent_name)_serial" output="screen" args=" _port:=/dev/ttyACM0 _baud:=115200"/>
+
+    <node name="urdf_generator" pkg="freicar_agent" type="generate_urdf.sh" output="screen" args=" $(arg agent_name)" />
+    <node pkg="timed_roslaunch" type="timed_roslaunch.sh"
+        args="1.0 freicar_agent start_urdf.launch  tf_name:=$(arg agent_name)" name="timed_roslaunch_urdf_$(arg agent_name)" output="screen" />
+        <param name="use_sim_time" value="true" />
+</launch>
